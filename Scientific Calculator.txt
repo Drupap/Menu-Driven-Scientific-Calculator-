@@ -1,0 +1,103 @@
+import math
+
+
+def menu():
+    print("\n===== Scientific Calculator =====")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Power")
+    print("6. Square Root")
+    print("7. Sine")
+    print("8. Cosine")
+    print("9. Tangent")
+    print("10. Logarithm")
+    print("11. Factorial")
+    print("12. Exit")
+
+
+while True:
+    menu()
+
+    choice = input("Enter your choice (1-12): ")
+
+    try:
+
+        if choice in ['1', '2', '3', '4', '5']:
+            num1 = float(input("Enter the first number: "))
+            num2 = float(input("Enter the second number: "))
+
+            if choice == '1':
+                print(f"Result: {num1} + {num2} = {num1 + num2}")
+
+            elif choice == '2':
+                print(f"Result: {num1} - {num2} = {num1 - num2}")
+
+            elif choice == '3':
+                print(f"Result: {num1} * {num2} = {num1 * num2}")
+
+            elif choice == '4':
+                if num2 == 0:
+                    print("Error: Division by zero is not allowed.")
+                else:
+                    print(f"Result: {num1} / {num2} = {num1 / num2}")
+
+            elif choice == '5':
+                print(f"Result: {num1} ^ {num2} = {num1 ** num2}")
+
+        elif choice == '6':
+            num = float(input("Enter a number: "))
+
+            if num < 0:
+                print("Error: Square root of a negative number is not allowed.")
+            else:
+                print(f"Result: √{num} = {math.sqrt(num)}")
+
+        elif choice == '7':
+            angle = float(input("Enter angle in degrees: "))
+            result = math.sin(math.radians(angle))
+            print(f"Result: sin({angle}) = {result}")
+
+        elif choice == '8':
+            angle = float(input("Enter angle in degrees: "))
+            result = math.cos(math.radians(angle))
+            print(f"Result: cos({angle}) = {result}")
+
+        elif choice == '9':
+            angle = float(input("Enter angle in degrees: "))
+
+            if angle % 180 == 90:
+                print("Error: Tangent is undefined for this angle.")
+            else:
+                result = math.tan(math.radians(angle))
+                print(f"Result: tan({angle}) = {result}")
+
+        elif choice == '10':
+            num = float(input("Enter a positive number: "))
+
+            if num <= 0:
+                print("Error: Logarithm is only defined for positive numbers.")
+            else:
+                print(f"Result: log({num}) = {math.log(num)}")
+
+        elif choice == '11':
+            num = int(input("Enter a non-negative integer: "))
+
+            if num < 0:
+                print("Error: Factorial is not defined for negative numbers.")
+            else:
+                print(f"Result: {num}! = {math.factorial(num)}")
+
+        elif choice == '12':
+            print("Exiting the scientific calculator. Goodbye!")
+            break
+
+        else:
+            print("Invalid choice. Please select a valid option.")
+
+    except ValueError:
+        print("Invalid input! Please enter a valid number.")
+
+    except OverflowError:
+        print("Error: The number is too large.")
